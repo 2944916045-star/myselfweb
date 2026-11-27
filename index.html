@@ -70,7 +70,7 @@
   --shadow-float:0 16px 40px -24px #000000b8;
   /* 尺寸 */
   --text-2xs:.7rem; --text-xs:.75rem; --text-sm:.78rem; --text-md:.86rem; --text-base:1rem;
-  --text-display-xl:clamp(2.6rem,5.6vw,4.8rem);
+  --text-display-xl:clamp(3.5rem,7.1vw,7rem);
   --text-display-md:clamp(1.3rem,1.9vw,1.8rem);
   --text-display-sm:clamp(1.18rem,2vw,1.6rem);
   --text-subtitle:clamp(1rem,1.55vw,1.25rem);
@@ -83,7 +83,7 @@
   --text-panel-description:clamp(.84rem,1vw,.94rem);
   --weight-semibold:650; --weight-bold:750; --weight-display:800;
   --icon-size-sm:1.05rem; --icon-size-md:1.08rem; --icon-stroke-width:1.7;
-  --content-max:88rem; --home-content-max:64rem; --focus-content-max:72rem;
+  --content-max:88rem; --home-content-max:38rem; --focus-content-max:72rem;
   --page-gutter:clamp(1rem,4vw,4rem);
   --page-inline:max(var(--page-gutter),env(safe-area-inset-left),env(safe-area-inset-right),calc((100vw - var(--content-max))/2));
   --page-block-start:clamp(1.25rem,3.5vh,3rem);
@@ -132,25 +132,35 @@ button{font:inherit;color:inherit;background:none;border:0}
 .app-view-stage{isolation:isolate;position:relative;min-height:100svh;overflow:hidden}
 .app-view-background{position:fixed;z-index:0;inset:0;overflow:hidden;pointer-events:none;background:var(--background-primary)}
 .cosmos-layer,.city-backdrop{position:absolute;inset:0}
-.cosmos-layer{opacity:0;transition:opacity var(--motion-expressive) linear;background:
-  linear-gradient(180deg,#060d1c 0%,#04060e 46%,#02040b 100%)}
+.cosmos-layer{
+  isolation:isolate;opacity:0;transition:opacity var(--motion-expressive) linear;
+  background:linear-gradient(155deg,#060a17 0%,#05070f 48%,#070816 100%);
+}
 body[data-bg="cosmos"] .cosmos-layer{opacity:1}
 .cosmos-nebula{
   position:absolute;inset:0;
   background:
-    radial-gradient(circle 58vw at 84% 8%,rgba(96,178,255,.20),transparent 62%),
-    radial-gradient(circle 36vw at 70% 36%,rgba(66,160,240,.12),transparent 64%),
-    radial-gradient(circle 30vw at 60% 52%,rgba(84,220,200,.05),transparent 62%),
-    radial-gradient(circle 46vw at 4% 96%,rgba(255,138,182,.07),transparent 66%),
-    radial-gradient(circle 20vw at 46% 92%,rgba(120,150,255,.05),transparent 72%);
+    radial-gradient(ellipse 38% 42% at 87% 25%,#5656d32d,transparent 86%),
+    radial-gradient(ellipse 36% 48% at 80% 67%,#296ba32d,transparent 83%),
+    radial-gradient(ellipse 32% 36% at 83% 92%,#269f9920,transparent 88%);
 }
 .cosmos-shade{
   position:absolute;inset:0;pointer-events:none;
   background:
-    linear-gradient(90deg,rgba(3,5,12,.86),rgba(3,5,12,.4) 52%,rgba(3,5,12,.12)),
-    linear-gradient(180deg,rgba(3,5,12,.2),rgba(3,5,12,0) 30%,rgba(3,5,12,.02) 74%,rgba(3,5,12,.66));
+    linear-gradient(90deg,#05070f 0%,#05070fb8 34%,transparent 64%),
+    linear-gradient(180deg,#05070f3d,transparent 23%,transparent 76%,#05070fea);
 }
-#stars{position:absolute;inset:0;width:100%;height:100%}
+.home-silhouette{
+  position:absolute;inset:0 -4% 0 45%;
+  background:var(--section-orbit-image) center 48%/auto clamp(26rem,min(94svh,88vw),63rem) no-repeat;
+  mix-blend-mode:screen;opacity:.86;filter:brightness(1.45) saturate(1.1);
+  mask-image:radial-gradient(ellipse 56% 60% at center,#000 40%,transparent 100%);
+}
+#ambient-grain{
+  position:absolute;inset:0;z-index:2;width:100%;height:100%;
+  opacity:.9;mix-blend-mode:screen;transition:opacity var(--motion-expressive) linear;
+}
+body[data-bg="city"] #ambient-grain{opacity:.15}
 .city-backdrop{z-index:1;visibility:hidden;opacity:0;transition:opacity var(--motion-expressive) linear,visibility 0s linear var(--motion-expressive);isolation:isolate}
 body[data-bg="city"] .city-backdrop{visibility:visible;opacity:1;transition-delay:0s}
 .city-backdrop__track{position:absolute;inset:0;transform-origin:50% 50%;will-change:transform}
@@ -164,8 +174,8 @@ body[data-bg="city"] .city-backdrop__track{animation:city-drift 30s ease-in-out 
 .city-backdrop__overlay{
   position:absolute;inset:0;
   background:
-    radial-gradient(ellipse 120% 96% at 50% 44%,rgba(4,6,13,.48),rgba(4,6,13,.24) 46%,transparent 80%),
-    linear-gradient(180deg,rgba(4,6,13,.56),rgba(4,6,13,.32) 30%,rgba(4,6,13,.4) 62%,rgba(4,6,13,.85));
+    radial-gradient(ellipse 92% 85% at 50% 42%,#04060d9c,#04060d54 56%,transparent 85%),
+    linear-gradient(180deg,#04060db8,#04060d6b 32%,#04060d85 65%,#04060de8);
   opacity:0;transition:opacity var(--motion-standard) linear;
 }
 body[data-bg="city"] .city-backdrop__overlay{opacity:1}
@@ -185,22 +195,6 @@ body[data-bg="city"] .city-backdrop__overlay{opacity:1}
   100%{transform:translate3d(-.6%,2.6%,0) scale(1.36);opacity:0}
 }
 @keyframes city-fade{from{opacity:1}to{opacity:0}}
-/* 首页：保留星空原背景，叠加与栏目页同源的线稿剪影（bg-wire.webp） */
-.home-silhouette{
-  position:absolute;inset:0;z-index:0;opacity:0;pointer-events:none;
-  mix-blend-mode:screen;
-  transition:opacity var(--motion-expressive) linear;
-}
-body[data-bg="cosmos"] .home-silhouette{opacity:.6}
-.home-silhouette__figure{
-  position:absolute;inset:0;
-  background:var(--section-orbit-image) 56% 20%/cover no-repeat;
-  animation:home-silhouette-drift 52s ease-in-out infinite alternate paused;
-  will-change:transform;
-}
-body[data-bg="cosmos"] .home-silhouette__figure{animation-play-state:running}
-@keyframes home-silhouette-drift{from{transform:scale(1.02) translateY(.3%)}to{transform:scale(1.1) translateY(-.4%)}}
-
 /* ── 内容骨架 ─────────────────────────────── */
 .site-main{width:100%;min-height:100svh;margin-inline:auto;position:relative;z-index:2}
 .dashboard-panel{
@@ -244,10 +238,8 @@ body[data-bg="cosmos"] .home-silhouette__figure{animation-play-state:running}
   0%{opacity:0;filter:blur(6px);transform:translate3d(0,1.6rem,0) scale(.96)}
   100%{opacity:1;filter:blur(0);transform:translateZ(0) scale(1)}
 }
-.home-panel__socials a{opacity:0;animation:home-social-enter .6s var(--motion-ease-emphasized) both;animation-delay:var(--d,.42s)}
-.home-panel__socials a:nth-child(2){--d:.5s}
-.home-panel__socials a:nth-child(3){--d:.58s}
-@keyframes home-social-enter{0%{opacity:0;filter:blur(10px)}100%{opacity:1;filter:blur(0)}}
+.home-panel__actions{opacity:0;animation:home-actions-enter .54s var(--motion-ease-emphasized) .42s both}
+@keyframes home-actions-enter{from{opacity:0;transform:translateY(.45rem)}to{opacity:1;transform:none}}
 .home-panel__status{opacity:0;animation:home-status-enter .5s var(--motion-ease-standard) .72s both}
 @keyframes home-status-enter{from{opacity:0}to{opacity:1}}
 
@@ -259,19 +251,17 @@ body[data-bg="cosmos"] .home-silhouette__figure{animation-play-state:running}
 
 /* ── 首页：主体 ───────────────────────────── */
 .home-panel__content{
-  z-index:2;position:relative;width:100%;max-width:var(--home-content-max);
+  z-index:2;position:relative;width:min(100%,max(24rem,46vw));max-width:var(--home-content-max);
   flex:1;margin-inline:0 auto;align-content:safe center;
-  display:grid;grid-template-columns:auto minmax(0,1fr);
-  grid-template-areas:"avatar identity" ". links" ". status";
-  align-items:center;gap:1.5rem clamp(2.25rem,4.5vw,4.25rem);
+  display:grid;grid-template-columns:minmax(0,1fr);justify-items:start;
+  gap:clamp(.9rem,2.5svh,1.45rem);
   padding-block:clamp(1.5rem,4vh,3rem);
 }
 .home-avatar{
-  --home-avatar-size:clamp(6.8rem,12vw,9.2rem);
-  grid-area:avatar;align-self:center;justify-self:center;
+  --home-avatar-size:clamp(4.7rem,7vw,6.5rem);
   width:var(--home-avatar-size);height:var(--home-avatar-size);
-  border:3px solid rgba(222,243,255,.88);border-radius:24%;padding:.26rem;overflow:hidden;position:relative;
-  background:#ffffff1f;
+  border:1px solid #b4d9fb91;border-radius:24%;padding:.24rem;overflow:hidden;position:relative;
+  background:#d2e7ff12;
   box-shadow:
     0 0 0 1px rgba(111,195,255,.4),
     0 0 1.6rem -.5rem rgba(111,195,255,.5),
@@ -283,10 +273,10 @@ body[data-bg="cosmos"] .home-silhouette__figure{animation-play-state:running}
 .home-avatar::after{content:"";position:absolute;inset:0;border-radius:20%;pointer-events:none;
   background:radial-gradient(circle at 50% 40%,transparent 55%,rgba(5,7,15,.18) 86%,rgba(5,7,15,.4) 100%)}
 .home-avatar img{width:100%;height:100%;object-fit:cover;border-radius:20%;display:block}
-.home-panel__copy{grid-area:identity;align-self:center;min-width:0}
+.home-panel__copy{min-width:0}
 .home-panel__kicker{
-  color:var(--accent-secondary);font-size:var(--text-lead);font-weight:var(--weight-bold);
-  letter-spacing:.01em;margin:0 0 .6rem;
+  color:#a0d4f4;font-size:.9rem;font-weight:var(--weight-semibold);
+  letter-spacing:.12em;margin:0 0 .7rem;
 }
 .home-panel h1{
   color:#fff;font-size:var(--text-display-xl);font-weight:var(--weight-display);
@@ -294,14 +284,27 @@ body[data-bg="cosmos"] .home-silhouette__figure{animation-play-state:running}
   text-shadow:0 8px 28px rgba(0,0,0,.45);
 }
 .home-panel__role{
-  color:#7dbaf2;font-size:var(--text-subtitle);font-weight:var(--weight-semibold);
-  margin:.8rem 0 0;letter-spacing:.01em;
+  color:#a6c7e2;font-size:var(--text-subtitle);font-weight:var(--weight-semibold);
+  margin:.68rem 0 0;letter-spacing:.03em;
 }
-.home-panel__bio{color:rgba(233,245,255,.82);max-width:33rem;font-size:var(--text-lead);margin:.65rem 0 0;line-height:1.7}
-.home-panel__socials{grid-area:links;display:flex;flex-wrap:wrap;gap:.65rem;width:100%}
+.home-panel__motto{
+  color:var(--text-primary);font-size:clamp(1.05rem,1.55vw,1.35rem);font-weight:var(--weight-bold);
+  letter-spacing:.14em;margin:clamp(.9rem,2.2svh,1.45rem) 0 0;
+}
+.home-panel__bio{color:var(--text-secondary);max-width:31rem;font-size:clamp(1rem,1.25vw,1.12rem);margin:.5rem 0 0;line-height:1.65}
+.home-panel__actions{display:flex;flex-wrap:wrap;align-items:center;gap:.62rem .7rem}
+.home-panel__project-link{
+  display:inline-flex;align-items:center;justify-content:center;min-height:2.85rem;padding:0 1.15rem;
+  border:1px solid #d8e9ff;border-radius:var(--radius-control);color:#071628;
+  background:linear-gradient(115deg,#c9f2ff,#b9c9ff);box-shadow:0 .6rem 2rem -.8rem #80baffb3;
+  font-size:.95rem;font-weight:var(--weight-bold);text-decoration:none;
+  transition:transform var(--motion-fast) var(--motion-ease-standard),box-shadow var(--motion-fast) var(--motion-ease-standard);
+}
+.home-panel__project-link:hover{transform:translateY(-2px);box-shadow:0 .55rem 2rem -.5rem #80baffbb}
+.home-panel__actions .ui-glass-button--glass{min-height:2.85rem;padding-inline:.85rem}
 .home-panel__status{
-  grid-area:status;justify-self:start;display:inline-flex;align-items:center;gap:.42rem;
-  color:rgba(225,240,250,.72);font-size:var(--text-sm);margin:0;line-height:1.4;
+  display:inline-flex;align-items:center;gap:.42rem;
+  color:var(--text-secondary);font-size:.875rem;margin:0;line-height:1.4;
 }
 .home-panel__status i{
   position:relative;flex:none;width:.42rem;height:.42rem;border-radius:50%;background:#3ee0ae;
@@ -657,20 +660,26 @@ body[data-bg="cosmos"] .home-silhouette__figure{animation-play-state:running}
 }
 @media (max-width:720px){
   .activity-grid{grid-template-columns:minmax(0,1fr)}
+  .cosmos-nebula{
+    background:radial-gradient(ellipse 96% 38% at 62% 19%,#4859bd40,transparent 82%),
+      radial-gradient(ellipse 50% 55% at 100% 36%,#21779925,transparent 86%);
+  }
+  .home-silhouette{
+    inset:-4svh -15% auto 10%;height:min(54svh,32rem);
+    background-size:auto 118%;background-position:center top;opacity:.52;
+    mask-image:linear-gradient(#000 0%,#000 30%,transparent 94%);
+  }
+  .cosmos-shade{background:linear-gradient(180deg,transparent 12%,#05070f22 31%,#05070fd1 64%,#05070f)}
+  .home-panel__content{
+    width:100%;justify-items:center;text-align:center;margin-inline:auto;
+    padding-block:clamp(1.15rem,3svh,1.8rem);
+  }
+  .home-avatar{--home-avatar-size:clamp(4.75rem,17vw,5.7rem)}
+  .home-panel__bio{margin-inline:auto;max-width:28rem}
+  .home-panel__actions{justify-content:center}
 }
 @media (max-width:620px){
   :root{--control-height-md:2.9rem}
-  .home-panel__content{
-    grid-template-columns:minmax(0,1fr);
-    grid-template-areas:"avatar" "identity" "links" "status";
-    row-gap:1rem;text-align:center;margin-inline:auto;
-    padding-block:clamp(.75rem,2vh,1.5rem);
-  }
-  .home-avatar{--home-avatar-size:6.3rem;justify-self:center}
-  .home-panel__copy h1,.home-panel__role,.home-panel__bio{text-align:center;margin-inline:auto}
-  .home-panel__bio{max-width:24rem}
-  .home-panel__socials{justify-content:center}
-  .home-panel__status{justify-self:center}
   .bottom-dock{gap:.32rem}
   .bottom-dock__nav{width:clamp(12.25rem,67vw,17rem)}
   .dock-active-indicator::after{width:1.25rem}
@@ -682,13 +691,13 @@ body[data-bg="cosmos"] .home-silhouette__figure{animation-play-state:running}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
-  .view .panel-header,.view .anim-card,.home-panel__socials a,.home-avatar,.home-panel__copy,.home-panel__status,.home-panel .home-brand-anim{opacity:1;filter:none;transform:none;animation:none}
+  .view .panel-header,.view .anim-card,.home-panel__actions,.home-avatar,.home-panel__copy,.home-panel__status,.home-panel .home-brand-anim{opacity:1;filter:none;transform:none;animation:none}
   .home-panel__status i::after,.track__node.is-current::after{opacity:0;animation:none}
-  #stars{display:none}
+  .home-panel__project-link:hover{transform:none}
 }
 html.no-js .view{display:flex!important}
 html.no-js .view .panel-header,html.no-js .view .anim-card,html.no-js .home-avatar,html.no-js .home-panel__copy,
-html.no-js .home-panel__socials a,html.no-js .home-panel__status,html.no-js .home-brand-anim{opacity:1;filter:none;transform:none;animation:none}
+html.no-js .home-panel__actions,html.no-js .home-panel__status,html.no-js .home-brand-anim{opacity:1;filter:none;transform:none;animation:none}
 html.no-js body[data-bg="city"] .city-backdrop__track{animation:none}
 </style>
 </head>
@@ -696,21 +705,18 @@ html.no-js body[data-bg="city"] .city-backdrop__track{animation:none}
 <a class="skip-link" href="#main-content">跳到主要内容</a>
 
 <div class="app-view-stage" id="stage">
-  <!-- 背景：星空（首页）/ 线稿远景（栏目页） -->
+  <!-- 首页线稿与颗粒，栏目页沿用较暗的远景 -->
   <div class="app-view-background" aria-hidden="true">
     <div class="cosmos-layer">
       <div class="cosmos-nebula"></div>
-      <canvas id="stars"></canvas>
+      <div class="home-silhouette"></div>
       <div class="cosmos-shade"></div>
     </div>
     <div class="city-backdrop">
       <div class="city-backdrop__track"><div class="city-backdrop__camera"></div></div>
       <div class="city-backdrop__overlay"></div>
     </div>
-    <!-- 首页专属：星空原背景上的线稿剪影 -->
-    <div class="home-silhouette" aria-hidden="true">
-      <div class="home-silhouette__figure"></div>
-    </div>
+    <canvas id="ambient-grain"></canvas>
   </div>
 
   <main class="site-main" id="main-content" tabindex="-1">
@@ -725,17 +731,18 @@ html.no-js body[data-bg="city"] .city-backdrop__track{animation:none}
       <div class="home-panel__content">
         <div class="home-avatar"><img src="avatar.webp" alt="云天明头像"></div>
         <div class="home-panel__copy">
-          <!-- EDIT: 眉题（mint 色） -->
+          <!-- EDIT: 眉题 -->
           <p class="home-panel__kicker">自信·探索·努力·幸运</p>
           <h1 tabindex="-1">云天明</h1>
           <!-- EDIT: 角色行 -->
           <p class="home-panel__role">Java学习·数据结构·agent</p>
-          <!-- EDIT: 口号（与简介同款灰色小字） -->
-          <p class="home-panel__bio">踏屍前行</p>
+          <!-- EDIT: 口号 -->
+          <p class="home-panel__motto">踏屍前行</p>
           <!-- EDIT: 简介 -->
           <p class="home-panel__bio">从日常需求出发，做简单实用的软件。近期作品是一款按肌群分类的 Android 健身动作库，方便训练时快速查阅。这里记录我的技术笔记与项目进展。</p>
         </div>
-        <nav class="home-panel__socials" aria-label="社交链接">
+        <nav class="home-panel__actions" aria-label="首页快捷入口">
+          <a class="home-panel__project-link" href="#v-projects" data-goto="projects">查看项目</a>
           <!-- EDIT: 社交链接。GitHub 主页 -->
           <a class="ui-glass-button ui-glass-button--glass ui-glass-button--lg ui-glass-button--filled-icon"
              href="https://github.com/2944916045-star" target="_blank" rel="noopener" aria-label="GitHub">
@@ -790,7 +797,7 @@ html.no-js body[data-bg="city"] .city-backdrop__track{animation:none}
             <a class="ui-glass-button ui-glass-button--glass project-card__action" href="#v-pulse" data-goto="pulse">查看开发动态</a>
           </div>
           <figure class="project-card__media project-card__media--site">
-            <img src="preview-1440.png" width="1440" height="900" alt="云天明个人主页的星空背景与底部导航" loading="lazy" decoding="async">
+          <img src="assets/home-preview.jpg" width="960" height="600" alt="云天明个人主页截图，左侧是简介和项目入口，右侧是人物线稿" loading="lazy" decoding="async">
           </figure>
         </article>
       </div>
@@ -1046,7 +1053,7 @@ html.no-js body[data-bg="city"] .city-backdrop__track{animation:none}
     window.scrollTo(0,0);
     updateIndicator(name);
     updateScroll();
-    syncStars();
+    syncAmbientGrain();
     if(name==='pulse'){loadPulse();}
   }
   document.querySelectorAll('[data-goto]').forEach(function(a){
@@ -1121,61 +1128,97 @@ html.no-js body[data-bg="city"] .city-backdrop__track{animation:none}
     function up(){dragging=false;iScroll.classList.remove('immersive-scrollbar--dragging');window.removeEventListener('pointermove',move);window.removeEventListener('pointerup',up);}
     window.addEventListener('pointermove',move);window.addEventListener('pointerup',up);
   });
-  /* ── 星空画布 ─────────────────────────── */
-  var cv=document.getElementById('stars'),cx=cv&&cv.getContext('2d');
-  var stars=[],W=0,H=0,dpr=0,starFrame=null;
-  function buildStars(){
-    var nextDpr=Math.min(window.devicePixelRatio||1,2);
-    if(W===cv.clientWidth&&H===cv.clientHeight&&dpr===nextDpr)return;
-    W=cv.clientWidth;H=cv.clientHeight;
-    dpr=nextDpr;
-    cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
-    cx.setTransform(dpr,0,0,dpr,0,0);
-    var count=Math.round(Math.min(170,W*H/11000));
-    stars=[];
+  /* ── 首页颗粒画布 ─────────────────────── */
+  var grainCanvas=document.getElementById('ambient-grain');
+  var grainContext=grainCanvas.getContext('2d');
+  var grainPalette=['#c9b5ff','#a1aaff','#8ac4ff','#73d9ef','#87ece2'];
+  var grainGroups=[],grainWidth=0,grainHeight=0,grainRatio=0;
+  var grainFrame=null,grainTime=0,grainLastPaint=0;
+
+  function buildAmbientGrain(){
+    var width=grainCanvas.clientWidth,height=grainCanvas.clientHeight;
+    var ratio=Math.min(window.devicePixelRatio||1,1.5);
+    if(!width||!height||(width===grainWidth&&height===grainHeight&&ratio===grainRatio))return false;
+    grainWidth=width;grainHeight=height;grainRatio=ratio;
+    grainCanvas.width=Math.round(width*ratio);
+    grainCanvas.height=Math.round(height*ratio);
+    grainContext.setTransform(ratio,0,0,ratio,0,0);
+
+    var narrow=width<=720;
+    var count=Math.round(Math.min(narrow ? 3800 : 10000,width*height/(narrow ? 105 : 118)));
+    var field=narrow
+      ? {center:.62,curve:.34,spacing:.14,spread:.11,top:.005,height:.44,edge:.96,edgeWidth:.13,drift:6}
+      : {center:.79,curve:.16,spacing:.105,spread:.035,top:.02,height:.98,edge:.81,edgeWidth:.23,drift:15};
+    var ribbonShare=narrow ? .78 : .68;
+    grainGroups=grainPalette.map(function(){return [];});
     for(var i=0;i<count;i++){
-      stars.push({
-        x:Math.random()*W,y:Math.random()*H,r:Math.random()*.8+.25,
-        s:Math.random()*.12+.02,
-        tw:Math.random()*Math.PI*2,ts:Math.random()*.018+.005,
-        hue:[198,210,225,255][Math.floor(Math.random()*4)]
+      var t=Math.random();
+      var spread=Math.random()+Math.random()+Math.random()-1.5;
+      var x=field.edge+field.edgeWidth*spread;
+      var y=field.top+.9*t;
+      var opacityScale=.42;
+      if(Math.random()<ribbonShare){
+        // 两条错开的弧线穿过线稿外围，逐渐散入边缘。
+        var inner=Math.random()<.27;
+        var bend=Math.cos((t-.43)*Math.PI*1.7);
+        x=field.center+field.curve*bend+field.spread*spread-(inner ? field.spacing : 0);
+        y=field.top+field.height*t+.045*spread;
+        opacityScale=(.43+.57*Math.sin(t*Math.PI))*(inner ? .73 : 1);
+      }
+      var tint=Math.min(grainPalette.length-1,Math.floor(t*3+Math.random()*2));
+      var brightness=.11+Math.pow(Math.random(),1.9)*.79;
+      grainGroups[tint].push({
+        x:x*width,y:y*height,
+        size:.57+Math.pow(Math.random(),2.8)*1.2,
+        opacity:brightness*opacityScale,
+        phase:Math.random()*Math.PI*2,
+        drift:field.drift*(.4+Math.random()*.6)
       });
     }
+    return true;
   }
-  function drawStars(){
-    cx.clearRect(0,0,W,H);
-    for(var i=0;i<stars.length;i++){
-      var st=stars[i];
-      var a=.16+Math.abs(Math.sin(st.tw))*.38;
-      cx.beginPath();
-      cx.fillStyle='hsla('+st.hue+',70%,'+(st.hue===255?96:82)+'%,'+a+')';
-      cx.arc(st.x,st.y,st.r,0,Math.PI*2);
-      cx.fill();
+
+  function drawAmbientGrain(){
+    grainContext.clearRect(0,0,grainWidth,grainHeight);
+    var flow=grainTime*.00026;
+    for(var color=0;color<grainGroups.length;color++){
+      var group=grainGroups[color];
+      grainContext.fillStyle=grainPalette[color];
+      for(var i=0;i<group.length;i++){
+        var grain=group[i];
+        var angle=grain.phase+flow;
+        var across=Math.cos(angle),along=Math.sin(angle);
+        grainContext.globalAlpha=grain.opacity*(.74+.26*across);
+        grainContext.fillRect(grain.x+across*grain.drift,grain.y+along*grain.drift*.7,grain.size,grain.size);
+      }
+    }
+    grainContext.globalAlpha=1;
+  }
+
+  function animateAmbientGrain(now){
+    if(now-grainLastPaint>=32){
+      grainTime+=Math.min(50,now-grainLastPaint);
+      grainLastPaint=now;
+      drawAmbientGrain();
+    }
+    grainFrame=requestAnimationFrame(animateAmbientGrain);
+  }
+
+  function syncAmbientGrain(){
+    if(!grainContext)return;
+    if(buildAmbientGrain())drawAmbientGrain();
+    var animate=current==='home'&&!document.hidden&&!(motionPreference&&motionPreference.matches);
+    if(animate&&grainFrame===null){
+      grainLastPaint=performance.now();
+      grainFrame=requestAnimationFrame(animateAmbientGrain);
+    }else if(!animate&&grainFrame!==null){
+      cancelAnimationFrame(grainFrame);
+      grainFrame=null;
     }
   }
-  function tickStars(){
-    for(var i=0;i<stars.length;i++){
-      var st=stars[i];
-      st.y+=st.s;st.x+=st.s*.12;st.tw+=st.ts;
-      if(st.y-st.r>H){st.y=-st.r;st.x=Math.random()*W;}
-      if(st.x-st.r>W){st.x=-st.r;}
-    }
-    drawStars();
-    starFrame=requestAnimationFrame(tickStars);
-  }
-  function syncStars(){
-    if(!cx)return;
-    if(current==='home'&&!document.hidden&&!(motionPreference&&motionPreference.matches)){
-      buildStars();
-      if(starFrame===null)starFrame=requestAnimationFrame(tickStars);
-    }else if(starFrame!==null){
-      cancelAnimationFrame(starFrame);
-      starFrame=null;
-    }
-  }
-  window.addEventListener('resize',syncStars);
-  document.addEventListener('visibilitychange',syncStars);
-  if(motionPreference&&motionPreference.addEventListener)motionPreference.addEventListener('change',syncStars);
+  window.addEventListener('resize',syncAmbientGrain);
+  document.addEventListener('visibilitychange',syncAmbientGrain);
+  if(motionPreference&&motionPreference.addEventListener)motionPreference.addEventListener('change',syncAmbientGrain);
 
   /* ── 动态页：GitHub 公共数据 ─────────── */
   var gitHubUser=new URL(document.getElementById('ghProfileLink').href).pathname.split('/')[1];
