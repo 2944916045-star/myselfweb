@@ -1,0 +1,238 @@
+/* ── 通用：面板标题 + 玻璃卡片 ───────────── */
+.panel-header {
+  position: relative;
+  width: 100%;
+  max-width: var(--focus-content-max);
+  margin: 0 auto clamp(0.85rem, 1.8vw, 1.4rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.25rem 1.2rem;
+}
+/* 扫线放在页头与内容之间，避开文字和链接。 */
+@media (prefers-reduced-motion: no-preference) {
+  body[data-route-motion='pointer'] .sub-panel.active .panel-header::after {
+    content: '';
+    position: absolute;
+    pointer-events: none;
+    inset-inline: 0;
+    inset-block-end: -0.66rem;
+    height: 0.65rem;
+    opacity: 0;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in srgb, var(--section-tone) 40%, transparent) 42%,
+      var(--section-tone) 78%,
+      transparent
+    );
+    background-repeat: no-repeat;
+    background-size: 30% 100%;
+    clip-path: polygon(
+      0 44%,
+      66% 44%,
+      69% 22%,
+      72% 65%,
+      74% 4%,
+      77% 62%,
+      80% 44%,
+      100% 44%,
+      100% 56%,
+      80% 56%,
+      77% 74%,
+      74% 18%,
+      72% 77%,
+      69% 34%,
+      66% 56%,
+      0 56%
+    );
+    animation: section-wave-sweep var(--section-transition) linear;
+  }
+}
+@keyframes section-wave-sweep {
+  0% {
+    opacity: 0;
+    background-position: -44% 0;
+  }
+  18%,
+  76% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    background-position: 100% 0;
+  }
+}
+@media (max-width: 720px) and (prefers-reduced-motion: no-preference) {
+  body[data-route-motion='pointer'] .sub-panel.active {
+    animation: section-content-fade var(--section-transition)
+      var(--motion-ease-standard);
+  }
+  body[data-route-motion='pointer'] .sub-panel.active .panel-header::after {
+    inset-inline-end: auto;
+    width: min(8rem, 42%);
+  }
+}
+@keyframes section-content-fade {
+  from {
+    opacity: 0.88;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.panel-title {
+  grid-area: 1/1;
+  color: var(--text-primary);
+  font-size: var(--text-display-md);
+  font-weight: var(--weight-bold);
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+  margin: 0;
+}
+.panel-header__side {
+  grid-area: 1/2;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.panel-description {
+  grid-area: 2/1 / auto/-1;
+  max-width: 56rem;
+  color: var(--text-secondary);
+  font-size: var(--text-panel-description);
+  line-height: 1.5;
+  margin: 0.2rem 0 0;
+}
+.panel-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex: none;
+  text-decoration: none;
+  border-radius: var(--radius-control);
+  color: var(--accent-primary);
+  font-size: var(--text-md);
+  font-weight: var(--weight-bold);
+  padding: 0.55rem 0.8rem;
+  transition: background-color var(--motion-fast) var(--motion-ease-standard);
+}
+.panel-action:hover {
+  background: var(--accent-soft);
+}
+.glass-card {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--glass-border-hairline);
+  border-radius: var(--radius-surface);
+  background: var(--glass-card-background);
+  box-shadow: var(--glass-shadow);
+}
+.glass-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--glass-card-sheen);
+}
+.glass-card > * {
+  position: relative;
+  z-index: 1;
+}
+.status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: color-mix(in srgb, var(--accent-secondary) 76%, var(--text-primary));
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  line-height: 1.3;
+  padding: 0.32rem 0.62rem;
+  border: 1px solid
+    color-mix(
+      in srgb,
+      var(--accent-secondary) 24%,
+      var(--glass-border-hairline)
+    );
+  border-radius: var(--radius-control);
+  background: color-mix(
+    in srgb,
+    var(--accent-secondary) 9%,
+    var(--surface-subtle)
+  );
+}
+.status-chip svg {
+  width: 0.78rem;
+  height: 0.78rem;
+  fill: currentColor;
+  flex: none;
+  opacity: 0.92;
+}
+
+/* ── 玻璃按钮（社交 / 通用） ─────────────── */
+.ui-glass-button {
+  --_icon-size: var(--icon-size-sm);
+  --_icon-stroke: var(--icon-stroke-width);
+  --_label-weight: var(--weight-semibold);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  line-height: 1;
+  position: relative;
+  border-radius: var(--radius-control-inner);
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+  font-weight: var(--_label-weight);
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  transition: var(--transition-control);
+  padding: 0.42rem 0.85rem;
+  white-space: nowrap;
+}
+.ui-glass-button svg {
+  width: var(--_icon-size);
+  height: var(--_icon-size);
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: var(--_icon-stroke);
+}
+.ui-glass-button__label {
+  white-space: nowrap;
+  flex: none;
+}
+.ui-glass-button--lg {
+  min-height: var(--control-height-lg);
+  padding: 0.7rem 1.05rem;
+}
+.ui-glass-button--filled-icon svg {
+  fill: currentColor;
+  stroke: none;
+}
+.ui-glass-button--glass {
+  --_label-weight: var(--weight-bold);
+  color: var(--text-secondary);
+  background: var(--aurora-fill);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  -webkit-backdrop-filter: var(--aurora-filter-control);
+  backdrop-filter: var(--aurora-filter-control);
+}
+.ui-glass-button--glass:hover,
+.ui-glass-button--glass:focus-visible {
+  color: var(--text-primary);
+  background: var(--aurora-fill-hover);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.11);
+}
+.ui-glass-button--ghost:not(.ui-glass-button--active):hover {
+  color: var(--text-primary);
+}
+.ui-glass-button--active {
+  color: var(--accent-secondary);
+  background: var(--aurora-active-fill);
+  box-shadow: var(--aurora-active-highlight);
+}

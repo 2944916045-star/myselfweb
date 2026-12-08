@@ -1,0 +1,197 @@
+/* ── 响应式 ─────────────────────────────── */
+@media (max-width: 900px) {
+  .focus-panel {
+    --info-col: 1fr;
+  }
+  .stage-head,
+  .track-row {
+    grid-template-columns: 1fr;
+    gap: 0.3rem 0.9rem;
+  }
+  .stage-head__labels,
+  .track {
+    margin-left: 0.5rem;
+  }
+  .track-row__info {
+    display: block;
+  }
+}
+@media (max-width: 760px) {
+  .focus-journey__bar {
+    padding: 0.62rem 0.9rem;
+  }
+  .focus-journey__body {
+    padding: 0.9rem 0.9rem 0.2rem;
+  }
+  .focus-journey__footnote {
+    padding: 0.6rem 0.95rem;
+  }
+  .track-row__label {
+    font-size: var(--text-base);
+  }
+  .focus-interests__head {
+    padding: 0.62rem 0.9rem;
+  }
+  .focus-interests__hint {
+    display: none;
+  }
+  .focus-interests__list {
+    padding: 0.8rem 0.9rem 0.9rem;
+  }
+}
+@media (max-width: 720px) {
+  .activity-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .section-backdrop__detail,
+  .section-backdrop--pulse .section-backdrop__detail {
+    --texture-opacity: 0.62;
+    width: min(62vw, 23rem);
+    height: 11rem;
+    mask-image: radial-gradient(
+      ellipse 85% 80% at 94% 0%,
+      #000 18%,
+      transparent 96%
+    );
+  }
+  .section-backdrop--projects .section-backdrop__detail {
+    background-size: 1.45rem 1.45rem;
+  }
+  .track__node.is-current::after {
+    animation: none;
+    opacity: 0;
+  }
+  .cosmos-nebula {
+    background:
+      radial-gradient(ellipse 46% 22% at 77% 12%, #a0385020, transparent 85%),
+      radial-gradient(ellipse 96% 38% at 62% 19%, #4859bd40, transparent 82%),
+      radial-gradient(ellipse 50% 55% at 100% 36%, #21779925, transparent 86%);
+  }
+  .home-silhouette {
+    inset: -4svh -15% auto 10%;
+    height: min(54svh, 32rem);
+    background-size: auto 118%;
+    background-position: center top;
+    opacity: 0.52;
+    mask-image: linear-gradient(#000 0%, #000 30%, transparent 94%);
+  }
+  .cosmos-shade {
+    background: linear-gradient(
+      180deg,
+      transparent 12%,
+      #05070f22 31%,
+      #05070fd1 64%,
+      #05070f
+    );
+  }
+  .home-portrait-frame {
+    inset-block-start: calc(var(--page-block-start) + 0.28rem);
+    inset-inline: auto var(--page-inline);
+    width: auto;
+    height: auto;
+    transform: none;
+  }
+  .home-portrait-frame::before,
+  .home-portrait-frame::after {
+    display: none;
+  }
+  .home-portrait-caption {
+    position: static;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 0.875rem;
+  }
+  .home-panel__content {
+    width: 100%;
+    justify-items: center;
+    text-align: center;
+    margin-inline: auto;
+    padding-block: clamp(1.15rem, 3svh, 1.8rem);
+  }
+  .home-avatar {
+    --home-avatar-size: clamp(4.75rem, 17vw, 5.7rem);
+  }
+  .home-panel__bio {
+    margin-inline: auto;
+    max-width: 28rem;
+  }
+  .home-panel__actions {
+    justify-content: center;
+  }
+}
+@media (max-width: 620px) {
+  :root {
+    --control-height-md: 2.9rem;
+  }
+  .bottom-dock {
+    gap: 0.32rem;
+  }
+  .bottom-dock__nav {
+    width: clamp(12.25rem, 67vw, 17rem);
+  }
+  .dock-active-indicator::after {
+    width: 1.25rem;
+  }
+  .dock-nav-link {
+    width: calc(100% - 0.28rem);
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 0.28rem 0.35rem 0.55rem;
+  }
+}
+@media (max-width: 460px) {
+  .focus-journey__meta {
+    display: none;
+  }
+  .site-updates__entry {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .section-backdrop {
+    transition: none;
+  }
+  .home-panel__actions,
+  .home-avatar,
+  .home-panel__copy,
+  .home-panel__status,
+  .home-panel .home-brand-anim {
+    opacity: 1;
+    filter: none;
+    transform: none;
+    animation: none;
+  }
+  .home-panel__status i::after,
+  .track__node.is-current::after {
+    opacity: 0;
+    animation: none;
+  }
+  .home-sync-trace__line,
+  .home-sync-trace__signal {
+    animation: none;
+  }
+  .home-panel__project-link:hover {
+    transform: none;
+  }
+}
+html.no-js .view {
+  display: flex !important;
+}
+html.no-js .home-avatar,
+html.no-js .home-panel__copy,
+html.no-js .home-panel__actions,
+html.no-js .home-panel__status,
+html.no-js .home-brand-anim {
+  opacity: 1;
+  filter: none;
+  transform: none;
+  animation: none;
+}

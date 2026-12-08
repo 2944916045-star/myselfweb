@@ -1,0 +1,400 @@
+/* ═══════════════════════════════════════════════════════════════
+   云天明 · 踏屍前行 —— 个人空间
+   布局 / 动效参照 shenshijun.space（Neoverse）重构
+   配色取自头像（浅蓝发 / 红瞳 / 冷色战斗服）与背景线稿（粉→青）
+   找「EDIT:」注释即可替换各处真实文案与链接
+   ═══════════════════════════════════════════════════════════════ */
+:root {
+  /* 画布 */
+  --background-primary: #05070f;
+  --background-secondary: #0a1120;
+  --surface-subtle: #1321359e;
+  --surface-elevated: #0b1526eb;
+  --surface-glass: #0b1729d1;
+  /* 文字 */
+  --text-primary: #f2f7fd;
+  --text-secondary: #b7c7db;
+  --text-muted: #7c90a9;
+  /* 强调：冰蓝=发色 / 薄荷=线稿青 / 紫=制服蓝灰 / 粉=线稿顶端+瞳色 */
+  --accent-primary: #6fc3ff;
+  --accent-secondary: #4be0c2;
+  --accent-tertiary: #a09cff;
+  --accent-soft: #6fc3ff1f;
+  --edge-light: #ffffff21;
+  --ambient-ice: #6fc3ff21;
+  --ambient-mint: #4be0c214;
+  --ambient-pink: #ff86b021;
+  /* 首页人物线稿 */
+  --section-orbit-image: url('../bg-wire.webp');
+  /* 玻璃 */
+  --radius-xs: 0.35rem;
+  --radius-sm: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-2xl: 1rem;
+  --radius-surface: var(--radius-2xl);
+  --radius-control: var(--radius-lg);
+  --radius-pill: 999px;
+  --radius-control-inner: calc(var(--radius-control) - 0.18rem);
+  --glass-border-hairline: color-mix(in srgb, #dbeafe 8%, transparent);
+  --glass-card-background: color-mix(
+    in srgb,
+    var(--background-secondary) 94%,
+    transparent
+  );
+  --glass-card-sheen: linear-gradient(
+    125deg,
+    color-mix(in srgb, var(--edge-light) 12%, transparent),
+    transparent 30%,
+    transparent 68%,
+    color-mix(in srgb, var(--accent-soft) 12%, transparent)
+  );
+  --glass-refraction-fill: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--edge-light) 8%, transparent),
+    transparent 42%,
+    color-mix(in srgb, var(--accent-soft) 14%, transparent)
+  );
+  --glass-shadow: 0 1rem 2.8rem -1.6rem rgba(0, 0, 0, 0.62);
+  --glass-shadow-hover: 0 1.25rem 3rem -1.7rem rgba(0, 0, 0, 0.72);
+  --glass-highlight: color-mix(in srgb, var(--edge-light) 55%, transparent);
+  --aurora-fill: linear-gradient(145deg, #b7c7db1c, #7c90a912);
+  --aurora-fill-hover: linear-gradient(145deg, #b7c7db28, #7c90a91c);
+  --aurora-active-fill: linear-gradient(145deg, #4be0c222, #6fc3ff12);
+  --aurora-active-highlight: inset 0 1px 0 #ffffff14;
+  --aurora-hover-fill: #6fc3ff1a;
+  --aurora-filter-chrome: blur(12px) saturate(128%) brightness(104%);
+  --aurora-filter-control: blur(36px) saturate(165%) brightness(108%);
+  --dock-glass-fill: #98badc0a;
+  --dock-glass-shadow: #0000007a;
+  --shadow-float: 0 16px 40px -24px #000000b8;
+  /* 尺寸 */
+  --text-2xs: 0.7rem;
+  --text-xs: 0.75rem;
+  --text-sm: 0.78rem;
+  --text-md: 0.86rem;
+  --text-base: 1rem;
+  --text-display-xl: clamp(3.5rem, 7.1vw, 7rem);
+  --text-display-md: clamp(1.5rem, 2.4vw, 2.1rem);
+  --text-display-sm: clamp(1.18rem, 2vw, 1.6rem);
+  --text-subtitle: clamp(1rem, 1.55vw, 1.25rem);
+  --text-card-title: clamp(1rem, 1.35vw, 1.2rem);
+  --text-card-title-sm: clamp(1rem, 1.2vw, 1.12rem);
+  --text-card-description: clamp(0.86rem, 0.95vw, 0.96rem);
+  --text-stat: clamp(1.1rem, 1.7vw, 1.55rem);
+  --text-stat-sm: clamp(0.95rem, 1.3vw, 1.2rem);
+  --text-lead: clamp(0.92rem, 1.2vw, 1.08rem);
+  --text-panel-description: clamp(0.84rem, 1vw, 0.94rem);
+  --weight-semibold: 650;
+  --weight-bold: 750;
+  --weight-display: 800;
+  --icon-size-sm: 1.05rem;
+  --icon-size-md: 1.08rem;
+  --icon-stroke-width: 1.7;
+  --content-max: 88rem;
+  --home-content-max: 38rem;
+  --focus-content-max: 72rem;
+  --page-gutter: clamp(1rem, 4vw, 4rem);
+  --page-inline: max(
+    var(--page-gutter),
+    env(safe-area-inset-left),
+    env(safe-area-inset-right),
+    calc((100vw - var(--content-max)) / 2)
+  );
+  --page-block-start: clamp(1.25rem, 3.5vh, 3rem);
+  --page-block-end: clamp(1.25rem, 3.5vh, 3rem);
+  --control-height-sm: 1.85rem;
+  --control-height-md: 2.4rem;
+  --control-height-lg: 2.75rem;
+  --dock-inset: 0.55rem;
+  --dock-height: calc(
+    var(--control-height-md) + var(--dock-inset) + var(--dock-inset) + 2px
+  );
+  --footer-track-height: 1.2rem;
+  --dock-footer-gap: clamp(0.8rem, 1.8dvh, 1.25rem);
+  --bottom-chrome-edge-space: calc(
+    env(safe-area-inset-bottom, 0px) + clamp(0.7rem, 1.6dvh, 1.1rem)
+  );
+  --bottom-chrome-height: calc(
+    var(--dock-height) + var(--dock-footer-gap) + var(--footer-track-height) +
+      var(--bottom-chrome-edge-space)
+  );
+  --dock-safe-space: calc(var(--bottom-chrome-height) + var(--page-block-end));
+  /* 动效 */
+  --motion-fast: 0.18s;
+  --motion-standard: 0.36s;
+  --motion-expressive: 0.76s;
+  --motion-ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-ease-emphasized: cubic-bezier(0.16, 1, 0.3, 1);
+  --section-transition: 280ms;
+  --transition-control:
+    color var(--motion-fast) var(--motion-ease-standard),
+    background var(--motion-fast) var(--motion-ease-standard);
+  --font-sans:
+    'Inter Variable', Inter, 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei',
+    system-ui, sans-serif;
+  --font-mono:
+    ui-monospace, SFMono-Regular, Menlo, Consolas, 'Cascadia Mono',
+    'Liberation Mono', monospace;
+  color-scheme: dark;
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html {
+  min-width: 320px;
+  background: var(--background-primary);
+  color-scheme: dark;
+  scrollbar-width: none;
+}
+html::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--background-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+::selection {
+  background: color-mix(in srgb, var(--accent-primary) 30%, transparent);
+}
+a {
+  color: inherit;
+}
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+}
+[hidden] {
+  display: none !important;
+}
+:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--accent-primary) 60%, transparent);
+  outline-offset: 2px;
+}
+.skip-link {
+  z-index: 200;
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  transform: translateY(-180%);
+  border: 1px solid color-mix(in srgb, var(--accent-primary) 50%, transparent);
+  border-radius: var(--radius-control);
+  background: var(--surface-elevated);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-float);
+  padding: 0.65rem 0.9rem;
+  text-decoration: none;
+  transition: transform var(--motion-fast) var(--motion-ease-standard);
+}
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* ── 背景舞台 ─────────────────────────────── */
+.app-view-stage {
+  --home-portrait-left: 45%;
+  --home-portrait-right: -4%;
+  --home-portrait-height: clamp(26rem, min(94svh, 88vw), 63rem);
+  isolation: isolate;
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+}
+.app-view-background {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--background-primary);
+}
+.cosmos-layer,
+.section-backdrop {
+  position: absolute;
+  inset: 0;
+}
+.cosmos-layer {
+  isolation: isolate;
+  opacity: 0;
+  transition: opacity var(--motion-expressive) linear;
+  background: linear-gradient(155deg, #060a17 0%, #05070f 48%, #070816 100%);
+}
+body[data-bg='cosmos'] .cosmos-layer {
+  opacity: 1;
+}
+.cosmos-nebula {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 20% 23% at 76% 22%, #a0385023, transparent 84%),
+    radial-gradient(ellipse 38% 42% at 87% 25%, #5656d32d, transparent 86%),
+    radial-gradient(ellipse 36% 48% at 80% 67%, #296ba32d, transparent 83%),
+    radial-gradient(ellipse 32% 36% at 83% 92%, #269f9920, transparent 88%);
+}
+.cosmos-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, #05070f 0%, #05070fb8 34%, transparent 64%),
+    linear-gradient(
+      180deg,
+      #05070f3d,
+      transparent 23%,
+      transparent 76%,
+      #05070fea
+    );
+}
+.home-silhouette {
+  position: absolute;
+  inset: 0 var(--home-portrait-right) 0 var(--home-portrait-left);
+  background: var(--section-orbit-image) center 48% / auto
+    var(--home-portrait-height) no-repeat;
+  mix-blend-mode: screen;
+  opacity: 0.86;
+  filter: brightness(1.45) saturate(1.1);
+  mask-image: radial-gradient(
+    ellipse 56% 60% at center,
+    #000 40%,
+    transparent 100%
+  );
+}
+#ambient-grain {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  opacity: 0.9;
+  mix-blend-mode: screen;
+  transition: opacity var(--motion-expressive) linear;
+}
+body:not([data-bg='cosmos']) #ambient-grain {
+  opacity: 0;
+}
+body:not([data-bg='cosmos']) :is(.cosmos-layer, #ambient-grain) {
+  transition-duration: var(--section-transition);
+}
+.section-backdrop {
+  z-index: 1;
+  opacity: 0;
+  visibility: hidden;
+  background: radial-gradient(
+    ellipse at 99% 24%,
+    color-mix(in srgb, var(--section-tone) 11%, transparent),
+    transparent 53%
+  );
+  transition:
+    opacity var(--section-transition) ease,
+    visibility 0s linear var(--section-transition);
+}
+.section-backdrop.is-current {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+.section-backdrop--projects,
+#v-projects {
+  --section-tone: var(--accent-primary);
+}
+.section-backdrop--focus,
+#v-focus {
+  --section-tone: var(--accent-secondary);
+}
+.section-backdrop--pulse,
+#v-pulse {
+  --section-tone: var(--accent-tertiary);
+}
+.section-backdrop__detail {
+  --texture-opacity: 1;
+  position: absolute;
+  inset: 0 0 auto auto;
+  width: min(55vw, 45rem);
+  height: min(72svh, 38rem);
+  opacity: var(--texture-opacity);
+  color: color-mix(in srgb, var(--section-tone) 26%, transparent);
+  mask-image: radial-gradient(
+    ellipse 90% 76% at 80% 34%,
+    #000 12%,
+    #000a 54%,
+    transparent 97%
+  );
+}
+.section-backdrop--projects .section-backdrop__detail {
+  background-image:
+    linear-gradient(90deg, currentColor 1px, transparent 1px),
+    linear-gradient(currentColor 1px, transparent 1px);
+  background-size: 2rem 2rem;
+  background-position: right top;
+}
+.section-backdrop__detail path {
+  vector-effect: non-scaling-stroke;
+}
+.section-backdrop--pulse .section-backdrop__detail {
+  height: min(43svh, 25rem);
+}
+body[data-route-motion='instant']
+  :is(.section-backdrop, .cosmos-layer, #ambient-grain) {
+  transition: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  body[data-route-motion='pointer']
+    .section-backdrop.is-current
+    .section-backdrop__detail {
+    animation: section-texture-arrive var(--section-transition) ease-out;
+  }
+}
+@keyframes section-texture-arrive {
+  0%,
+  42% {
+    opacity: 0.2;
+    clip-path: inset(0 75% 0 0);
+  }
+  82% {
+    opacity: 1;
+    clip-path: inset(0);
+  }
+  100% {
+    opacity: var(--texture-opacity);
+    clip-path: inset(0);
+  }
+}
+/* ── 内容骨架 ─────────────────────────────── */
+.site-main {
+  width: 100%;
+  min-height: 100svh;
+  margin-inline: auto;
+  position: relative;
+  z-index: 2;
+}
+.dashboard-panel {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  padding: var(--page-block-start) var(--page-inline) var(--dock-safe-space);
+  position: relative;
+  overflow: hidden;
+}
+.home-panel {
+  background: transparent;
+}
+.sub-panel {
+  background: transparent;
+}
+.view {
+  display: none;
+}
+.view.active {
+  display: flex;
+}
